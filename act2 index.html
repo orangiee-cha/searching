@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+ 
+    <title>Searching</title>
+</head>
+
+<body>
+    <h1>Search a Value</h1>
+    <label>Enter number here:</label>
+    <input type="number" id="searchValue">
+    <button onclick="searchNum()">Search</button>
+    <p id="result"></p><br>
+
+    <script>
+        let numbers = [7, 14, 17, 24, 31, 50];
+        function searchNum() {
+            let number = Number(document.getElementById("searchValue").value);
+            let result = document.getElementById("result");
+            for (let i = 0; i < numbers.length; i++) {  
+                if (numbers[i] === number) {
+
+                    result.innerHTML =
+                        "The number " + number +
+                        " was found in the index " + i + "."; 
+                    return;
+                }
+            }
+
+            
+            result.innerHTML =
+                "The number " + number +
+                " was not found in the array.";
+        }
+
+    </script>
+
+</body>
+</html>
